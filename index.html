@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Love Story ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      background: linear-gradient(to bottom, #650014, #a1002a);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      padding: 20px 0;
+      box-sizing: border-box;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 430px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 25px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+      animation: fadeIn 1.2s ease;
+      backdrop-filter: blur(5px);
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 15px;
+    }
+
+    .typing {
+      font-size: 18px;
+      line-height: 1.8;
+      min-height: 160px;
+      white-space: pre-line;
+      text-align: justify;
+      direction: rtl;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 20px;
+      font-size: 18px;
+      cursor: pointer;
+      background: white;
+      color: #a1002a;
+      font-weight: bold;
+      transition: 0.3s;
+      border: 2px solid transparent;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #ffe5e9;
+    }
+
+    input {
+      width: 80%;
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 15px;
+      border: none;
+      text-align: center;
+      font-size: 18px;
+      direction: ltr;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .heart {
+      width: 220px;
+      height: 200px;
+      background: crimson;
+      position: relative;
+      margin: 30px auto;
+      transform: rotate(-45deg);
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .heart:before,
+    .heart:after {
+      content: "";
+      width: 220px;
+      height: 200px;
+      background: crimson;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .heart:before {
+      top: -110px;
+      left: 0;
+    }
+
+    .heart:after {
+      left: 110px;
+      top: 0;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 18px;
+      margin-top: 15px;
+      border: 3px solid white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    @keyframes fadeIn {
+      from {opacity:0; transform: translateY(20px);}
+      to {opacity:1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+<audio id="music" preload="auto">
+  <source src="song.mp3" type="audio/mpeg">
+  متصفحك لا يدعم تشغيل الصوت.
+</audio>
+
+<!-- صفحة 1 -->
+<div class="container" id="page1">
+  <h1>💌 رسالة من قلبي</h1>
+  <div class="typing" id="text1"></div>
+  <button onclick="startLove()">✨ Start ✨</button>
+</div>
+
+<!-- صفحة 2 باسورد -->
+<div class="container hidden" id="page2">
+  <h1>💖 Our Love Story</h1>
+  <div class="heart"></div>
+
+  <p>اكتبي الباسورد 😍</p>
+  <input type="text" id="pass" dir="ltr" placeholder="ادخلي الباسورد">
+
+  <button onclick="checkPass()">Unlock 💞</button>
+  <p id="wrong" style="color:yellow; display:none;">الباسورد غلط 😅</p>
+</div>
+
+<!-- صفحة 3 -->
+<div class="container hidden" id="page3">
+  <h1>❤️ رسالة 1</h1>
+  <div class="typing" id="text3"></div>
+  <button onclick="nextPage(4)">Next 💌</button>
+</div>
+
+<!-- صفحة 4 -->
+<div class="container hidden" id="page4">
+  <h1>💖 رسالة 2</h1>
+  <div class="typing" id="text4"></div>
+  <button onclick="nextPage(5)">Next 💌</button>
+</div>
+
+<!-- صفحة 5 -->
+<div class="container hidden" id="page5">
+  <h1>💕 رسالة 3</h1>
+  <div class="typing" id="text5"></div>
+  <button onclick="nextPage(6)">Next 💌</button>
+</div>
+
+<!-- صفحة 6 النهاية -->
+<div class="container hidden" id="page6">
+  <h1>🎶 ذكرياتنا</h1>
+
+  <p>أغنيتنا "عايش معاك" شغالة دلوقتي ❤️</p>
+
+  <img src="Love.jpg" alt="صورتنا" onerror="this.onerror=null; this.src='https://i.imgur.com/9Yj6Z0y.jpg'">
+
+  <p style="margin-top:15px; font-size:18px;">
+    💖 بحبك من كل قلبي… ومستني اليوم اللي أشوفك فيه لأول مرة 💖
+  </p>
+</div>
+
+<script>
+/* الرسائل */
+let messages = {
+  text1: `يا أجمل صدفة في حياتي ❤️✨
+
+يمكن ما اتقابلناش في الحقيقة لسه…
+بس الغريب إنك بقيتي قريبة من قلبي جدًا.
+
+في كلام بسيط بينا…
+بس الإحساس كان كبير.
+
+اضغطي Start علشان نبدأ حكايتنا…
+حكاية اتكتبت من غير ما نشوف بعض 💌`,
+
+  text3: `أنا مشفتكيش قدامي قبل كده…
+بس صدقيني حسيت بيكي 💕
+
+في كل رسالة…
+في كل كلمة…
+كان قلبي بيحس إن فيه حد مختلف.
+
+يمكن المسافات بعيدة…
+بس الإحساس اللي بينا أقرب من أي مسافة ❤️
+
+إنتِ مش مجرد شخص عرفته…
+إنتِ حاجة جميلة دخلت حياتي بهدوء.`,
+
+  text4: `عارفة أكتر حاجة بحبها فيكي؟ 💖
+
+إن وجودك حتى من بعيد…
+مريح.
+
+كلامك بيطمني…
+وبيحسسني إن الدنيا لسه فيها حاجات حلوة.
+
+يمكن لسه ما اتقابلناش…
+بس أنا متأكد إن ربنا كاتب لينا حكاية جميلة ❤️
+
+وإنك مش صدفة عادية.`,
+
+  text5: `أنا بحبك حب صادق يا روحي 😍
+
+حب مش محتاج لقاء علشان يثبت…
+حب اتبنى على الاهتمام،
+وعلى الإحساس،
+وعلى وجودك اللي بيفرق معايا كل يوم.
+
+نفسي اليوم اللي نشوف بعض فيه ييجي…
+بس لحد ما ده يحصل…
+
+هفضل أحبك من قلبي…
+وأعتبرك أجمل حاجة حصلتلي 💖`
+};
+
+/* كتابة حرف حرف */
+function typeText(id, text) {
+  let i = 0;
+  let element = document.getElementById(id);
+  if (!element) return;
+  element.innerHTML = "";
+
+  function typing() {
+    if(i < text.length) {
+      element.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, 45);
+    }
+  }
+
+  typing();
+}
+
+/* تنقل */
+function goToPage(num) {
+  document.querySelectorAll(".container").forEach(p =>
+    p.classList.add("hidden")
+  );
+  let nextPage = document.getElementById("page"+num);
+  if (nextPage) {
+    nextPage.classList.remove("hidden");
+  }
+}
+
+/* Start - تشغيل الموسيقى والانتقال */
+function startLove() {
+  let music = document.getElementById("music");
+  music.play().catch(error => {
+    console.log("لم يتمكن المتصفح من تشغيل الموسيقى تلقائياً:", error);
+  });
+  goToPage(2);
+}
+
+/* باسورد */
+function checkPass() {
+  let password = document.getElementById("pass").value;
+
+  // ✅ الباسوردات الصحيحة: 24/9 - 8888 - 7 years
+  if(password === "24/9" || password === "8888" || password === "7 years") {
+    goToPage(3);
+    typeText("text3", messages.text3);
+  } else {
+    document.getElementById("wrong").style.display="block";
+  }
+}
+
+/* Next */
+function nextPage(num) {
+  goToPage(num);
+
+  if(num === 4) typeText("text4", messages.text4);
+  if(num === 5) typeText("text5", messages.text5);
+}
+
+/* بداية التشطبيق: كتابة النص الأول */
+window.onload = function() {
+  typeText("text1", messages.text1);
+};
+</script>
+
+</body>
+</html>
